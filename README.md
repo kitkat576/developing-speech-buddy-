@@ -74,9 +74,16 @@ python main.py
 | Метод | Путь | Описание |
 |---|---|---|
 | `POST` | `/analyze-speech` | `target_word` (form) + `file` (аудио) → распознанный текст, балл, фидбэк |
-| `POST` | `/api/family` | `child`, `pin` (form) → `{code}` |
-| `POST` | `/api/sync` | JSON `{code, progress, attempt}` — сохранить прогресс и попытку |
+| `POST` | `/api/family` | `child`, `pin` (form) → `{code, token}` |
+| `POST` | `/api/login` | JSON `{code, pin}` → новая сессия и сохранённое состояние игры |
+| `POST` | `/api/logout` | заголовок `X-Token` → завершить сессию |
+| `POST` | `/api/sync` | заголовок `X-Token`, JSON `{progress, attempt}` — сохранить прогресс и попытку |
+| `GET` | `/api/config` | заголовок `X-Token` → цель на день и слова от родителя |
 | `GET` | `/api/parent/{code}` | заголовок `X-Pin` → отчёт для родителя |
+| `POST` / `DELETE` | `/api/parent/{code}/words[/{id}]` | `X-Pin` — добавить / удалить своё слово (до 30) |
+| `POST` | `/api/parent/{code}/goal` | `X-Pin`, JSON `{goal}` — цель на день (1–30 слов) |
+| `POST` | `/api/parent/{code}/pin` | `X-Pin`, JSON `{new_pin}` — сменить PIN |
+| `DELETE` | `/api/parent/{code}` | `X-Pin` — удалить аккаунт и все данные |
 | `GET` | `/health` | проверка сервера |
 
 Интерактивная документация: http://127.0.0.1:8000/docs
